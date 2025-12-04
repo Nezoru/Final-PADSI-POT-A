@@ -3,6 +3,7 @@
 namespace App\Imports;
 
 use App\Models\Transaction;
+use App\Models\Pelanggan;
 use Maatwebsite\Excel\Concerns\ToModel;
 use Maatwebsite\Excel\Concerns\WithHeadingRow;
 use Carbon\Carbon; // <-- 1. Import Carbon untuk memproses tanggal

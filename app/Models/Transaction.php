@@ -14,6 +14,8 @@ class Transaction extends Model
      *
      * @var array<int, string>
      */
+protected $table = 'transactions';
+
     protected $fillable = [
         'waktu_transaksi',
         'nomor_nota',
@@ -32,4 +34,11 @@ class Transaction extends Model
     protected $casts = [
         'waktu_transaksi' => 'datetime',
     ];
+
+    public function dataPelanggan()
+    {
+        // arg 2: foreign key di tabel transactions (kolom 'pelanggan')
+        // arg 3: primary key di tabel pelanggan (kolom 'ID_Pelanggan')
+        return $this->belongsTo(Pelanggan::class, 'pelanggan', 'ID_Loyalitas');
+    }
 }

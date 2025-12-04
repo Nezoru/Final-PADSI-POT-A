@@ -5,52 +5,36 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+
+
 class Loyalitas extends Model
 {
     use HasFactory;
 
-    /**
-     * 1. Memberi tahu Laravel nama tabel yang benar.
-     */
-    protected $table = 'Loyalitas';
+    // 1. Pastikan nama tabel benar
+    protected $table = 'loyalitas'; // sesuaikan jika nama tabelmu beda (misal: loyalitas_pelanggan)
 
-    /**
-     * 2. Memberi tahu Laravel nama Primary Key yang benar.
-     */
+    // 2. WAJIB: Definisikan Primary Key (Penyebab utama data tidak ter-update)
     protected $primaryKey = 'ID_Loyalitas';
 
-    /**
-     * 3. Kolom mana saja yang boleh diisi (Mass Assignment).
-     */
+    // Karena ID-nya string (LOYAL-XXX), matikan auto-increment
+    public $incrementing = false;
+    protected $keyType = 'string';
+
+    // 3. WAJIB: Daftarkan kolom yang boleh di-update (Fillable)
     protected $fillable = [
+        'ID_Loyalitas',
         'ID_Pelanggan',
         'ID_Transaksi',
-        'Nama_Pelanggan',
-        'NoTelp_Pelanggan',
+        'Nama_Pelanggan',   // <--- Pastikan ini ada!
+        'NoTelp_Pelanggan', // <--- Pastikan ini ada!
         'Jumlah_Transaksi',
-        'Jumlah_Diskon',
+        'total_transaksi'   // sesuaikan besar kecil huruf dengan database
     ];
 
-    /**
-     * 4. Definisikan Relasi
-     */
-
-    /**
-     * Relasi "belongsTo": Setiap data Loyalitas DIMILIKI OLEH satu Transaksi.
-     */
-    public function transaksi()
-    {
-        // 'ID_Transaksi' adalah foreign key di tabel Loyalitas ini
-        // GANTI 'Transaksi::class' MENJADI 'Transaction::class'
-        return $this->belongsTo(Transaction::class, 'ID_Transaksi'); // <-- INI DIA PERBAIKANNYA
-    }
-
-    /**
-     * Relasi "belongsTo": Setiap data Loyalitas DIMILIKI OLEH satu Pelanggan.
-     */
+    // Relasi ke pelanggan (Opsional, tapi bagus untuk ada)
     public function pelanggan()
     {
-        // 'ID_Pelanggan' adalah foreign key di tabel Loyalitas ini
-        return $this->belongsTo(Pelanggan::class, 'ID_Pelanggan');
+        return $this->belongsTo(Pelanggan::class, 'ID_Pelanggan', 'ID_Pelanggan');
     }
 }

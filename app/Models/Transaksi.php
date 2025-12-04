@@ -20,7 +20,7 @@ class Transaksi extends Model
      *
      * @var string
      */
-    protected $table = 'transaksi';
+    protected $table = 'transactions';
 
     /**
      * Primary Key untuk model ini.

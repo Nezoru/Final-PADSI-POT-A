@@ -20,8 +20,7 @@ return new class extends Migration
             // FK: ID_Loyalitas
             // Asumsi relasi 1-ke-1 dengan tabel 'Loyalitas'
             // Kita buat 'nullable' dan 'unique' agar tidak error
-            $table->unsignedBigInteger('ID_Loyalitas')->nullable()->unique();
-
+             $table->string('ID_Loyalitas', 50)->nullable()->change();
             // Atribut lainnya
             $table->string('Nama_Pelanggan');
             $table->string('NoTelp_Pelanggan')->nullable(); // Nomor HP sebaiknya string
